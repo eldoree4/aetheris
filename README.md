@@ -16,10 +16,10 @@ Aetheris adalah framework modern untuk simulasi serangan phishing tingkat lanjut
 - WebSocket MITM untuk Push Notification 2FA
 - Automated Cleanup & Anti-Forensics
 - Continuous Learning & Retraining
-
+**Tested On Ubuntu**
 ## Instalasi
 ```bash
-git clone https://github.com/your-org/aetheris.git
+git clone https://github.com/eldoree4/aetheris.git
 cd aetheris
 python -m venv venv
 source venv/bin/activate
