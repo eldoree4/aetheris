@@ -1,0 +1,37 @@
+campaign:
+  name: "Template Campaign"
+  lure_type: "email"
+  duration: 3600
+
+ai:
+  use_llm: false
+  llm_model: ""
+
+proxy:
+  target_domain: "example.com"
+  listen_port: 443
+  ssl_cert: null
+  mode: "reverse_proxy"
+
+evasion: {}
+
+delivery:
+  default_channel: "email"
+  email: {}
+  sms: {}
+  whatsapp: {}
+
+threat_intel: {}
+
+c2: {}
+
+logging:
+  log_file: "campaign.log"
+  elastic_host: null
+
+cleanup:
+  wipe_logs: false
+  remove_dns: false
+  revoke_certs: false
+
+targets: []

@@ -1,0 +1,40 @@
+version: '3.8'
+services:
+  redis:
+    image: redis:alpine
+    restart: always
+    ports:
+      - "6379:6379"
+
+  certbot:
+    image: certbot/certbot
+    volumes:
+      - ./certs:/etc/letsencrypt
+    entrypoint: /bin/sh -c "sleep infinity"
+
+  proxy:
+    build: .
+    command: aetheris run -c /app/config/config.yaml
+    environment:
+      - REDIS_HOST=redis
+    ports:
+      - "443:443"
+    volumes:
+      - ./config:/app/config
+      - ./certs:/etc/letsencrypt
+    depends_on:
+      - redis
+      - certbot
+    restart: always
+
+  worker:
+    build: .
+    command: python -m aetheris.worker
+    environment:
+      - REDIS_HOST=redis
+    volumes:
+      - ./config:/app/config
+    depends_on:
+      - redis
+    deploy:
+      replicas: 3

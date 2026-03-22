@@ -1,0 +1,58 @@
+# Virtual Environment
+venv/
+env/
+ENV/
+.env
+.venv
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+build/
+dist/
+
+# Logs and data
+*.log
+*.json
+*.csv
+*.html
+*.db
+captured_data.json
+training_data.jsonl
+campaign.log
+dashboard.log
+proxy.log
+notifications.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Config files with potential secrets
+config/*.yaml
+!config/campaign_template.yaml
+
+# Temporary files
+*.tmp
+*.bak
+nohup.out
+test_*.html
+send_*.sh
+simulate_*.py
+*.sh
+!setup.sh
+
+# Reports
+*.html
+*.csv
+!README.md
